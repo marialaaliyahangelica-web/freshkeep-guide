@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
@@ -21,6 +23,11 @@ export default function Navbar() {
     localStorage.setItem("theme", next ? "dark" : "light");
   };
 
+  const linkStyle = (path) =>
+    pathname === path
+      ? "font-semibold text-emerald-600 dark:text-emerald-400"
+      : "text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400";
+
   return (
     <nav className="sticky top-0 z-10 border-b border-zinc-200 bg-white/90 px-6 py-4 backdrop-blur transition-colors dark:border-zinc-800 dark:bg-zinc-950/90">
       <div className="mx-auto flex max-w-4xl items-center justify-between gap-4">
@@ -31,14 +38,11 @@ export default function Navbar() {
           FreshKeep
         </Link>
 
-        <div className="flex items-center gap-5 text-sm font-medium text-zinc-600 dark:text-zinc-300">
-          <Link href="/" className="transition hover:text-emerald-600 dark:hover:text-emerald-400">
+        <div className="flex items-center gap-5 text-sm font-medium">
+          <Link href="/" className={linkStyle("/")}>
             Storage Rules
           </Link>
-          <Link
-            href="/shelf-life"
-            className="transition hover:text-emerald-600 dark:hover:text-emerald-400"
-          >
+          <Link href="/shelf-life" className={linkStyle("/shelf-life")}>
             Leftover Shelf Life
           </Link>
           <button
